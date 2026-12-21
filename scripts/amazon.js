@@ -2,7 +2,7 @@
 
 //Saving data
 
-const products = [{
+/* const products = [{
     image:"images/products/athletic-cotton-socks-6-pairs.jpg",
     name:"Black and Gray Athletic Cotton Socks - 6 Pairs",
     rating:{
@@ -26,9 +26,19 @@ const products = [{
         count:56
     },
     priceCents:799
-}];
+},{
+    image:"images/products/black-2-slot-toaster.jpg",
+    name:"2 Slot Toaster - Black",
+    rating:{
+        starts:5,
+        count:2197
+    },
+    priceCents:1899
+}]; */
 
 //document.querySelector('.')
+
+
 
 let productsHTML = '';
 
@@ -53,7 +63,7 @@ products.forEach((product)=>{
 
           <div class="product-rating-container">
             <img class="product-rating-stars"
-              src="images/ratings/rating-${product.rating.starts * 10}.png">
+              src="images/ratings/rating-${product.rating.stars * 10}.png">
             <div class="product-rating-count link-primary">
               ${product.rating.count}
             </div>
@@ -98,7 +108,7 @@ products.forEach((product)=>{
 });
 
 
-console.log(productsHTML);
+//console.log(productsHTML);
 
 //by adding a class to html called .js-products-grid, i can print productsHTML inside of the html element 
 //by using innetHTML
