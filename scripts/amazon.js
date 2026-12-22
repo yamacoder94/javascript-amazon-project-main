@@ -38,7 +38,9 @@
 
 //document.querySelector('.')
 
-
+//const cart = [];
+//imports cart from cart.js
+import {cart} from '../data/cart.js';
 
 let productsHTML = '';
 
