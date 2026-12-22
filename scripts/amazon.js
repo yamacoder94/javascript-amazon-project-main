@@ -150,12 +150,26 @@ document.querySelectorAll('.js-add-cart').forEach((button)=>{
                 productId: productId,
                 quantity: 1
             });
-        console.log(cart);
+        
 
         }
 
+        let cartQuantity = 0;
+
+        //getting cart quantity
+        cart.forEach((item)=>{
+            cartQuantity += item.quantity;
 
 
-    })
+        });
+        //console.log(cartQuantity);
+        //console.log(cart);
+
+        //drawing cart quantity on website
+        document.querySelector('.js-cart-quantity').innerHTML = cartQuantity;
+
+
+
+    });
 
 });
