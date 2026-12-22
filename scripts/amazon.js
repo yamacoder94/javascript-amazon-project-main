@@ -40,7 +40,8 @@
 
 //const cart = [];
 //imports cart from cart.js
-import {cart} from '../data/cart.js';
+import {cart, addToCart} from '../data/cart.js';
+import { products } from '../data/products.js';
 
 let productsHTML = '';
 
@@ -123,44 +124,16 @@ products.forEach((product)=>{
 //
 document.querySelector('.js-products-grid').innerHTML = productsHTML;
 
-//Adding product to cart
-document.querySelectorAll('.js-add-cart').forEach((button)=>{
-    button.addEventListener('click',()=>{
-        //console.log(button.dataset.productName);
-        const productId = button.dataset.productId;
 
-        let matchingItem;
 
-        //Checking if item is already in cart
-        cart.forEach((item)=>{
-            if(productId === item.productId){
-                //if the product name === to item.productName
-                //the value of item.productName is assign to matchingItem
-                matchingItem = item;
+function updateCartQuantity(){
 
-            }
-        });
-
-        //now if matchingItem != empty
-        if(matchingItem){
-            matchingItem.quantity +=1;
-
-        }else{
-
-            //adds a new product to the cart
-            cart.push({
-                productId: productId,
-                quantity: 1
-            });
-        
-
-        }
 
         let cartQuantity = 0;
 
         //getting cart quantity
-        cart.forEach((item)=>{
-            cartQuantity += item.quantity;
+        cart.forEach((cartItem)=>{
+            cartQuantity += cartItem.quantity;
 
 
         });
@@ -170,6 +143,19 @@ document.querySelectorAll('.js-add-cart').forEach((button)=>{
         //drawing cart quantity on website
         document.querySelector('.js-cart-quantity').innerHTML = cartQuantity;
 
+
+
+
+}
+
+//Adding product to cart
+document.querySelectorAll('.js-add-cart')
+    .forEach((button)=>{
+    button.addEventListener('click',()=>{
+        //console.log(button.dataset.productName);
+        const productId = button.dataset.productId;
+        addToCart(productId);
+        updateCartQuantity();
 
 
     });
