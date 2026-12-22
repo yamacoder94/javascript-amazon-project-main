@@ -1,4 +1,4 @@
-export const cart =
+export let cart =
     [{
         productId:'e43638ce-6aa0-4b85-b27f-e1d07eb678c6',
         quantity:2,
@@ -36,5 +36,23 @@ export function addToCart(productId){
         
 
         }
+
+}
+
+export function removeFromCart(productId){
+    const newCart = [];
+
+    //it should contain all of the prod that does not match with the selected prod id
+    cart.forEach((cartItem)=>{
+        if(cartItem.productId !== productId){
+            newCart.push(cartItem);
+        }
+
+    });
+
+    //console.log(newCart);
+
+    //replaces the old cart with the new one
+    cart = newCart;
 
 }
