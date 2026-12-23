@@ -2,20 +2,10 @@ import {cart, removeFromCart, updateDeliveryOption} from '../../data/cart.js';
 //This is called a name export
 import {products, getProduct} from '../../data/products.js';
 import {formatCurrency} from '../../utils/money.js';
-import {hello} from 'https://unpkg.com/supersimpledev@1.0.1/hello.esm.js';
 import dayjs from 'https://unpkg.com/dayjs@1.11.10/esm/index.js';
 //this is a default export 
 import {deliveryOptions, searchDeliveryOption} from '../../data/deliveryOptions.js';
 import { renderPaymentSummary } from './paymentSummary.js';
-
-
-
-
-//calling from external libery
-//hello();
-const today = dayjs();
-const deliveryDate = today.add(7,'days');
-//console.log(deliveryDate.format('dddd, MMMM D'));
 
 //renders order summary html on screen
 export function renderOrderSummary(){
