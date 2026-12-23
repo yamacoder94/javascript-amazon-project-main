@@ -1,20 +1,20 @@
 import {cart, removeFromCart, updateDeliveryOption} from '../../data/cart.js';
 //This is called a name export
-import {products} from '../../data/products.js';
+import {products, getProduct} from '../../data/products.js';
 import {formatCurrency} from '../../utils/money.js';
 import {hello} from 'https://unpkg.com/supersimpledev@1.0.1/hello.esm.js';
 import dayjs from 'https://unpkg.com/dayjs@1.11.10/esm/index.js';
 //this is a default export 
-import {deliveryOptions} from '../../data/deliveryOptions.js'
+import {deliveryOptions, searchDeliveryOption} from '../../data/deliveryOptions.js'
 
 
 
 
 //calling from external libery
-hello();
+//hello();
 const today = dayjs();
 const deliveryDate = today.add(7,'days');
-console.log(deliveryDate.format('dddd, MMMM D'));
+//console.log(deliveryDate.format('dddd, MMMM D'));
 
 //renders order summary html on screen
 export function renderOrderSummary(){
@@ -25,27 +25,15 @@ let cartSummaryHTML = '';
 cart.forEach((cartItem)=>{
 
     const productId = cartItem.productId;
-
-    let matchingProduct;
-
-    products.forEach((product) => {
-
-        if(product.id === productId){
-            matchingProduct = product;
-        }
-
-        console.log()
-
-    });
+    const matchingProduct = getProduct(productId);
 
     //Here we get the data of the product in the cart
-    console.log(matchingProduct);
+    //console.log(matchingProduct);
 
     const deliveryOptionId = cartItem.deliveryOptionId;
-    //console.log(deliveryOptionId);
+    const deliveryOption = searchDeliveryOption(deliveryOptionId);
 
-    let deliveryOption;
-
+    /*
     deliveryOptions.forEach((deliOption)=>{
         if(deliOption.id === deliveryOptionId){
             deliveryOption = deliOption;
@@ -53,6 +41,7 @@ cart.forEach((cartItem)=>{
 
     });
 
+    */
     const today = dayjs();
     const deliveryDate = today.add(
         deliveryOption.deliveryDays,
@@ -146,8 +135,8 @@ function deliveryOptionsHTML(matchingProduct,cartItem){
         : `$${formatCurrency(option.priceCents)} -`;
 
         const isChecked = option.id === cartItem.deliveryOptionId;
-        console.log(isChecked);
-        console.log(option.id);
+        //console.log(isChecked);
+        //console.log(option.id);
         
 
         html += `
@@ -196,7 +185,7 @@ document.querySelectorAll('.js-delete-quantity')
 
             //First we remove from the cart
             removeFromCart(productId);
-            console.log(cart);
+            //console.log(cart);
 
             const container = document.querySelector(
                 `.js-cart-item-container-${productId}
