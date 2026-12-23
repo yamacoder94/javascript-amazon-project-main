@@ -1,4 +1,4 @@
-import {cart,removeFromCart} from '../data/cart.js';
+import {cart, removeFromCart, updateDeliveryOption} from '../data/cart.js';
 //This is called a name export
 import {products} from '../data/products.js';
 import {formatCurrency} from '../utils/money.js';
@@ -82,7 +82,11 @@ cart.forEach((cartItem)=>{
                   <span>
                     Quantity: <span class="quantity-label">${cartItem.quantity}</span>
                   </span>
-                  <span class="update-quantity-link link-primary">
+                  <span class="
+                  update-quantity-link 
+                  link-primary
+                  data-prod
+                  ">
                     Update
                   </span>
                   <span class="
@@ -141,7 +145,13 @@ function deliveryOptionsHTML(matchingProduct,cartItem){
         
 
         html += `
-        <div class="delivery-option">
+        <div class="
+        delivery-option 
+        js-delivery-option"
+        data-product-id="${matchingProduct.id}"
+        data-delivery-option-id="${option.id}"
+        
+        >
             <input type="radio"
                 ${isChecked ? 'checked' : ''}
                 
@@ -166,14 +176,19 @@ function deliveryOptionsHTML(matchingProduct,cartItem){
 
 }
 
+// =================== EVENT LISTENERs =============================
+
 document.querySelector('.js-order-summary').innerHTML= cartSummaryHTML;
 
+//delete quantity
 document.querySelectorAll('.js-delete-quantity')
     .forEach((link)=>{
         link.addEventListener('click',()=>{
             //console.log(link);
             const productId = link.dataset.productId;
             //console.log(productId);
+
+            //First we remove from the cart
             removeFromCart(productId);
             console.log(cart);
 
@@ -182,8 +197,24 @@ document.querySelectorAll('.js-delete-quantity')
                 `);
 
             console.log(container);
+            //Then we delete the component from the UI
             container.remove();
         });
+
+    });
+
+
+//Update quantity
+document.querySelectorAll(`.js-delivery-option`)
+    .forEach((element)=>{
+        element.addEventListener('click',()=>{
+            const {productId,deliveryOptionId} = element.dataset;
+            console.log(productId,deliveryOptionId);
+            updateDeliveryOption(productId,deliveryOptionId);
+
+
+        });
+
 
     });
 
