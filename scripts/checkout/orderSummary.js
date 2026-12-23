@@ -5,7 +5,8 @@ import {formatCurrency} from '../../utils/money.js';
 import {hello} from 'https://unpkg.com/supersimpledev@1.0.1/hello.esm.js';
 import dayjs from 'https://unpkg.com/dayjs@1.11.10/esm/index.js';
 //this is a default export 
-import {deliveryOptions, searchDeliveryOption} from '../../data/deliveryOptions.js'
+import {deliveryOptions, searchDeliveryOption} from '../../data/deliveryOptions.js';
+import { renderPaymentSummary } from './paymentSummary.js';
 
 
 
@@ -194,6 +195,9 @@ document.querySelectorAll('.js-delete-quantity')
             console.log(container);
             //Then we delete the component from the UI
             container.remove();
+
+            //Updates the paymentsummary component
+            renderPaymentSummary();
         });
 
     });
@@ -209,6 +213,8 @@ document.querySelectorAll(`.js-delivery-option`)
 
             //THis reloads the entire summary section
             renderOrderSummary();
+            //This reloads the payment summary
+            renderPaymentSummary();
 
 
         });
