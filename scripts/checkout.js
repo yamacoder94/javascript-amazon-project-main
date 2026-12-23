@@ -8,13 +8,19 @@ import dayjs from 'https://unpkg.com/dayjs@1.11.10/esm/index.js';
 import {deliveryOptions} from '../data/deliveryOptions.js'
 
 
-let cartSummaryHTML = '';
+
 
 //calling from external libery
 hello();
 const today = dayjs();
 const deliveryDate = today.add(7,'days');
 console.log(deliveryDate.format('dddd, MMMM D'));
+
+//renders order summary html on screen
+function renderOrderSummary(){
+
+let cartSummaryHTML = '';
+
 
 cart.forEach((cartItem)=>{
 
@@ -212,6 +218,9 @@ document.querySelectorAll(`.js-delivery-option`)
             console.log(productId,deliveryOptionId);
             updateDeliveryOption(productId,deliveryOptionId);
 
+            //THis reloads the entire summary section
+            renderOrderSummary();
+
 
         });
 
@@ -221,3 +230,7 @@ document.querySelectorAll(`.js-delivery-option`)
 
 
 //console.log(cartSummaryHTML);
+
+};
+
+renderOrderSummary();
