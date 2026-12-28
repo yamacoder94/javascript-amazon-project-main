@@ -1,45 +1,3 @@
-//console.log('Hello !!!!');
-
-//Saving data
-
-/* const products = [{
-    image:"images/products/athletic-cotton-socks-6-pairs.jpg",
-    name:"Black and Gray Athletic Cotton Socks - 6 Pairs",
-    rating:{
-        starts:4.5,
-        count:87
-    },
-    priceCents:1090
-},{
-    image:"images/products/intermediate-composite-basketball.jpg",
-    name:"Intermediate Size Basketball",
-    rating:{
-        starts:4,
-        count:127
-    },
-    priceCents:2095
-},{
-    image:"images/products/adults-plain-cotton-tshirt-2-pack-teal.jpg",
-    name:"Adults Plain Cotton T-Shirt - 2 Pack",
-    rating:{
-        starts:4.5,
-        count:56
-    },
-    priceCents:799
-},{
-    image:"images/products/black-2-slot-toaster.jpg",
-    name:"2 Slot Toaster - Black",
-    rating:{
-        starts:5,
-        count:2197
-    },
-    priceCents:1899
-}]; */
-
-//document.querySelector('.')
-
-//const cart = [];
-//imports cart from cart.js
 import {cart, addToCart} from '../data/cart.js';
 import { products } from '../data/products.js';
 import {formatCurrency} from '../utils/money.js';
@@ -77,8 +35,8 @@ products.forEach((product)=>{
             $${formatCurrency(product.priceCents)} 
           </div>
 
-          <div class="product-quantity-container">
-            <select>
+          <div class="product-quantity-container ">
+            <select class="js-quantity-selector-${product.id}">
               <option selected value="1">1</option>
               <option value="2">2</option>
               <option value="3">3</option>
@@ -134,7 +92,7 @@ function updateCartQuantity(){
 
         //getting cart quantity
         cart.forEach((cartItem)=>{
-            cartQuantity += cartItem.quantity;
+        cartQuantity += cartItem.quantity;
 
 
         });
@@ -153,9 +111,17 @@ function updateCartQuantity(){
 document.querySelectorAll('.js-add-cart')
     .forEach((button)=>{
     button.addEventListener('click',()=>{
+
+        //console.log(document.querySelector('.js-quantity-selector',product.id));
         //console.log(button.dataset.productName);
         const productId = button.dataset.productId;
-        addToCart(productId);
+        console.log(productId);
+
+        console.log(`.js-quantity-selector-${productId}`);
+        const quntitySelected = document.querySelector(`.js-quantity-selector-${productId}`).value;
+        console.log(quntitySelected);
+
+        addToCart(productId,quntitySelected);
         updateCartQuantity();
 
 

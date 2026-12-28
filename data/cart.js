@@ -30,8 +30,8 @@ function saveToStorage(){
     
 };
 
-export function addToCart(productId){
-            let matchingItem;
+export function addToCart(productId, quntitySelected){
+        let matchingItem;
 
         //Checking if item is already in cart
         cart.forEach((cartItem)=>{
@@ -52,7 +52,7 @@ export function addToCart(productId){
             //adds a new product to the cart
             cart.push({
                 productId: productId,
-                quantity: 1,
+                quantity: Number(quntitySelected),
                 deliveryOptionId: '1'
             });
         
